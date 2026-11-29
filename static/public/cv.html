@@ -240,17 +240,21 @@ growth, while staying hands-on. Highlights:</p>
 <li><strong>Platform core</strong>: migrated the backend from our
 in-house DI framework to Spring Boot 4, with team-wide conventions
 enforced by ArchUnit</li>
+<li><strong>Event Bridge</strong>: novel pubsub system for real time
+data access via encrypted tunnel between Frontend and k8s runner on
+customer premises</li>
 <li><strong>Usage-based licensing</strong>: built the SPU consumption
-pipeline end to end (ingest, reconciliation, usage ledger, public API)
-and co-built the internal consumption dashboard</li>
+pipeline end to end (ingest, reconciliation, usage ledger, public API,
+MCP for business ops) and co-built the internal consumption
+dashboard</li>
 <li><strong>Enterprise identity</strong>: SCIM 2.0 provisioning, SAML
 improvements and service account roles</li>
 <li><strong>AI &amp; MCP</strong>: end-to-end OAuth solution with
 dynamic client registration (DCR) for the remote MCP server on our
 platform</li>
 <li><strong>Performance &amp; CI/CD</strong>: ClickHouse read paths,
-MySQL tuning, feature flips moved from AWS SSM to MySQL, and a faster,
-sharded backend test pipeline</li>
+MySQL tuning, standardization of feature flips chaos, a faster, sharded
+backend test pipeline, etc</li>
 </ul>
 Increased developer velocity by creating <code>spritz</code> (a local
 E2E development platform) and <code>chain</code> (an agentic development
