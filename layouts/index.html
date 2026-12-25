@@ -29,29 +29,32 @@
 @media(prefers-color-scheme:dark){:root{--bg:#141413;--ink:#ecebe7;--soft:#a3a29b;--line:#5e5d58;--hot:#ff9476}}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
-body{max-width:1080px;margin:auto;padding:clamp(40px,10vh,104px) 28px 64px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(40px,7vw,96px);align-items:start;font:19px/1.5 Newsreader,Charter,Georgia,serif;text-wrap:pretty}
-img{display:block;width:180px;height:180px;border-radius:50%;margin-bottom:24px}
+body{min-height:100vh;min-height:100svh;display:grid;align-content:center;max-width:816px;margin:auto;padding:48px 28px;font:19px/1.5 Newsreader,Charter,Georgia,serif;text-wrap:pretty}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 40px;align-items:start}
+img{display:block;width:128px;height:128px;border-radius:50%;order:1}
 ul{list-style:none;padding:0}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:.045em;text-underline-offset:.16em}
 a:hover,a:focus-visible{color:var(--hot);text-decoration-color:currentColor}
 a:focus-visible{outline:2px solid;outline-offset:3px;border-radius:2px}
-aside{position:sticky;top:clamp(40px,10vh,104px)}
-aside a{display:inline-block;padding:4px 0}
+nav{grid-column:1/-1;order:2}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:22px}
+nav a{display:inline-block;padding:6px 0}
 h1,h2{font:inherit}
 h1{display:inline}
 h2,time{color:var(--soft)}
-.lead{font-size:clamp(27px,3.5vw,40px);line-height:1.24;letter-spacing:-.018em}
-section{margin-top:44px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 24px}
+.lead{font-size:clamp(27px,4.4vw,35px);line-height:1.24;letter-spacing:-.018em}
+section{margin-top:40px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 24px}
 section p+p{margin-top:.7em}
 li:has(time){display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-bottom:14px}
 time{flex:none;font-size:.85em}
-@media(max-width:900px){section{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){body{grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 22px 48px}aside{position:static}img{width:96px;height:96px;margin-bottom:16px}aside ul{display:flex;flex-wrap:wrap;gap:4px 18px}section{margin-top:34px}}
+@media(max-width:640px){body{padding:32px 22px}header{grid-template-columns:minmax(0,1fr)}img{width:96px;height:96px;margin-bottom:20px;order:0}nav ul{gap:2px 20px;margin-top:16px}section{grid-template-columns:minmax(0,1fr);margin-top:34px}}
 </style>
 </head>
 <body>
-<aside>
+<header>
 <img src="data:image/webp;base64,{{ (resources.Get "portrait.webp").Content | base64Encode | safeURL }}" width="200" height="200" alt="Portrait of Milan Aleksić">
+<div class="lead">I’m <h1>Milan Aleksić</h1>, a software engineer and tinkerer in Brussels. I work on the backend at Soda.io.</div>
+<nav aria-label="Links">
 <ul>
 {{ "<!--email_off-->" | safeHTML }}<li><a href="mailto:milan@aleksic.dev">Email</a></li>{{ "<!--/email_off-->" | safeHTML }}
 <li><a href="/public/cv.pdf">CV</a></li>
@@ -59,9 +62,9 @@ time{flex:none;font-size:.85em}
 <li><a href="https://x.com/milanaleksic">X</a></li>
 <li><a href="https://github.com/milanaleksic">GitHub</a></li>
 </ul>
-</aside>
+</nav>
+</header>
 <main>
-<div class="lead">I’m <h1>Milan Aleksić</h1>, a software engineer and tinkerer in Brussels. I work on the backend at Soda.io.</div>
 <section>
 <h2>Work</h2>
 <div>
