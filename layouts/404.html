@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found – {{ site.Title }}</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191918}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--ink:#ecebe7}}
+body{min-height:100vh;box-sizing:border-box;display:grid;align-content:center;max-width:816px;margin:auto;padding:32px 22px;background:var(--bg);color:var(--ink);font:19px/1.5 Charter,Georgia,serif}
+html{background:var(--bg)}
+h1{margin:0;font-size:1.6em;font-weight:400}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p>There is nothing at this address. Try the <a href="/">homepage</a>, my <a href="/public/cv.pdf">CV</a> or the <a href="{{ site.Params.blog }}">blog</a>.</p>
+</main>
+</body>
+</html>
