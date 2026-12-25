@@ -1,8 +1,8 @@
 baseURL = "https://aleksic.dev/"
 title = "Milan Aleksić"
 languageCode = "en"
-disableKinds = ["taxonomy", "term", "RSS", "404"]
+disableKinds = ["taxonomy", "term", "RSS"]
 
 [params]
-description = "Milan Aleksić, a software engineer and tinkerer in Brussels, working on the backend at Soda.io."
+description = "Milan Aleksić, a software engineer and tinkerer in Brussels, working on backend foundations in Soda’s platform team."
 blog = "https://blog.aleksic.dev"
