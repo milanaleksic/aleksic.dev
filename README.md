@@ -14,4 +14,4 @@ The font is [Newsreader](https://github.com/productiontype/Newsreader) (`assets/
 
 Edit `cv/cv.md` and push to `master`. The `CV` workflow (`.github/workflows/cv.yml`) turns it into HTML and PDF with `pandoc` and commits both to `static/public/`, which triggers the deploy. Don't edit `static/public/cv.html` or `static/public/cv.pdf` by hand. On a pull request the workflow only builds them and attaches them to the run.
 
-To build locally, install [devbox](https://www.jetify.com/devbox) and run `devbox run -- just` in `cv/`.
+To build locally, install [mise](https://mise.jdx.dev) and run `mise install` and then `mise exec -- just` in `cv/`. The tool versions are in `cv/mise.toml`.

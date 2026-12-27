@@ -22,16 +22,13 @@ jobs:
           # The branch tip, not the pushed commit: a queued run must start from
           # the files the previous run committed.
           ref: ${{ github.ref }}
-      - name: Install devbox
-        uses: jetify-com/devbox-install-action@v0.14.0
+      - name: Install the tools
+        uses: jdx/mise-action@v5.7.1
         with:
-          project-path: cv
-          enable-cache: true
-          devbox-version: 0.14.0
-          disable-nix-access-token: true
+          working_directory: cv
       - name: Build
         working-directory: cv
-        run: devbox run -- just
+        run: mise exec -- just
       - name: Attach the result
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -48,5 +45,5 @@ jobs:
           git add static/public/cv.html static/public/cv.pdf
           git diff --cached --quiet && exit 0
           git commit -m "Update the generated CV"
-          git pull --rebase
+          git pull --rebase --autostash
           git push

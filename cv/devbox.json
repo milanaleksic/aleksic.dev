@@ -1,8 +1,0 @@
-{
-  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.14.0/.schema/devbox.schema.json",
-  "packages": [
-    "pandoc@3.1",
-    "just@1.40",
-    "texlive.combined.scheme-small@2022-final"
-  ]
-}
