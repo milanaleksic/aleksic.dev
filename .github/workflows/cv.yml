@@ -45,5 +45,5 @@ jobs:
           git add static/public/cv.html static/public/cv.pdf
           git diff --cached --quiet && exit 0
           git commit -m "Update the generated CV"
-          git pull --rebase --autostash
+          git pull --rebase
           git push
