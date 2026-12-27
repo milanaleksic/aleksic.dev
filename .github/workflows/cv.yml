@@ -1,0 +1,52 @@
+name: CV
+
+on:
+  push:
+    branches: [master]
+    paths: ["cv/**", ".github/workflows/cv.yml"]
+  pull_request:
+    paths: ["cv/**", ".github/workflows/cv.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The branch tip, not the pushed commit: a queued run must start from
+          # the files the previous run committed.
+          ref: ${{ github.ref }}
+      - name: Install devbox
+        uses: jetify-com/devbox-install-action@v0.14.0
+        with:
+          project-path: cv
+          enable-cache: true
+          devbox-version: 0.14.0
+          disable-nix-access-token: true
+      - name: Build
+        working-directory: cv
+        run: devbox run -- just
+      - name: Attach the result
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv
+          path: |
+            static/public/cv.html
+            static/public/cv.pdf
+      - name: Commit the result
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/public/cv.html static/public/cv.pdf
+          git diff --cached --quiet && exit 0
+          git commit -m "Update the generated CV"
+          git pull --rebase
+          git push
